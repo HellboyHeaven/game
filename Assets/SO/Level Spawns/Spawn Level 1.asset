@@ -25,7 +25,7 @@ MonoBehaviour:
     delay: 3
   - spawnStepItems:
     - enemy: {fileID: 6591405640886228893, guid: ea4cce48384e2c8c294afd5edb09a852, type: 3}
-      side: 5
+      side: 3
       amount: 3
     delay: 4
   - spawnStepItems:
