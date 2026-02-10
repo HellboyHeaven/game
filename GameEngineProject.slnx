@@ -1,8 +1,12 @@
 ﻿<Solution>
   <Project Path="UniRx.csproj" />
   <Project Path="VContainer.csproj" />
-  <Project Path="VContainer.Editor.csproj" />
+  <Project Path="Game.csproj" />
   <Project Path="Assembly-CSharp.csproj" />
+  <Project Path="VContainer.Editor.csproj" />
+  <Project Path="Core.csproj" />
   <Project Path="UniRx.Examples.csproj" />
+  <Project Path="PlayModeTest.csproj" />
   <Project Path="Assembly-CSharp-Editor.csproj" />
+  <Project Path="EditMode Test.csproj" />
 </Solution>

@@ -2,26 +2,36 @@ using Core;
 using UniRx;
 using UnityEngine;
 
-public class ShootState : State
+public sealed class ShootState : CharacterState
 {
-    private readonly Spawner _spawner;
+    private readonly IProjectileFactory _factory;
     private readonly Cooldown _cooldown;
     private readonly ReactiveProperty<int> _damage;
     private readonly ReactiveProperty<float> _speed;
+    private readonly Transform _firePoint;
 
-    public ShootState(Spawner spawner, ReactiveProperty<float> duration, ReactiveProperty<int> damage, ReactiveProperty<float> speed)
+    public ShootState(
+        AnimationState animation,
+        IProjectileFactory factory,
+        Transform firePoint,
+        ReactiveProperty<float> attackSpeed,
+        ReactiveProperty<int> damage,
+        ReactiveProperty<float> projectileSpeed) : base(animation)
     {
-        _spawner = spawner;
-        _cooldown = new Cooldown(duration, Attack, true);
+        _factory = factory;
+        _firePoint = firePoint;
         _damage = damage;
-        _speed = speed;
+        _speed = projectileSpeed;
+
+        _cooldown = new Cooldown(attackSpeed, Attack);
     }
 
     protected override void OnInitialize()
     {
         _cooldown.AddTo(GlobalDisposables);
-        _cooldown.Start();
     }
+
+
 
     protected override void OnUpdate()
     {
@@ -30,14 +40,14 @@ public class ShootState : State
 
     private void Attack()
     {
-        if (Status == StateStatus.Stopped) return;
-        Debug.Log("Attack");
-        _spawner.Spawn((g) => InitializeProjectile(g.GetComponent<Projectile>()));
-    }
+        if (_firePoint == null || !_firePoint.gameObject.activeInHierarchy)
+            return;
 
-    private void InitializeProjectile(Projectile projectile)
-    {
-        projectile.Initialize(_damage.Value, _speed.Value);
+        _factory.Create(
+            _firePoint.position,
+            _firePoint.rotation,
+            _damage.Value,
+            _speed.Value
+        );
     }
-
 }

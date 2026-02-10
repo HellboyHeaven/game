@@ -1,12 +1,12 @@
 using Core;
 using UnityEngine;
 
-public class FollowState : State
+public class FollowState : CharacterState
 {
-    private readonly Transform _target;
+    private readonly Transform? _target;
     private readonly IMovementTo _movement;
 
-    public FollowState(Transform target, IMovementTo movement)
+    public FollowState(AnimationState animation, Transform? target, IMovementTo movement) : base(animation)
     {
         _target = target;
         _movement = movement;
@@ -19,6 +19,8 @@ public class FollowState : State
 
     protected override void OnFixedUpdate()
     {
+        if (_target == null)
+            return;
         _movement.MoveTo(_target.transform.position);    
     }
 

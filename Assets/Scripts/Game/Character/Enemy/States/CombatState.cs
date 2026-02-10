@@ -2,15 +2,15 @@ using Core;
 using UniRx;
 using UnityEngine;
 
-public class CombatState : State
+public class CombatState : CharacterState
 {
     private readonly AttackDamage _damage;
     private readonly Cooldown _cooldown;
 
-    private Health _health;
+    private Health? _health;
      
 
-    public CombatState(Health health, AttackDamage damage, ReactiveProperty<float> duration)
+    public CombatState(AnimationState animation, Health health, AttackDamage damage, ReactiveProperty<float> duration) : base (animation)
     {
         _health = health;
         _damage = damage;

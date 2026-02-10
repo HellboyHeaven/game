@@ -11,13 +11,10 @@ namespace Core
 
     public abstract class State
     {
-        // Глобальные подписки (например, на MonoBehaviour или FSM)
         protected CompositeDisposable GlobalDisposables { get; private set; }
-
-        // Локальные подписки, очищаются при Exit
         protected CompositeDisposable LocalDisposables { get; private set; }
-
         protected StateStatus Status { get; private set; }
+
 
         protected virtual void OnInitialize() { }
         protected virtual void OnEnter() { }
@@ -31,14 +28,15 @@ namespace Core
             OnInitialize();
         }
 
-        internal void Enter()
+        internal virtual void Enter()
         {
             Status = StateStatus.Running;
             LocalDisposables = new CompositeDisposable(); 
+            
             OnEnter();
         }
 
-        internal void Exit()
+        internal virtual void Exit()
         {
             Status = StateStatus.Stopped;
             LocalDisposables?.Dispose();

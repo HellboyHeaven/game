@@ -4,12 +4,7 @@ using UnityEngine;
 
 namespace Core
 {
-    public enum TimerState
-    {
-        Ready,
-        Running,
-        Paused
-    }
+    public enum TimerState { Ready, Running, Paused }
 
     public sealed class Timer
     {
@@ -25,16 +20,19 @@ namespace Core
             Duration = duration;
             _initialDuration = duration.Value;
             _time = startActive ? _initialDuration : 0f;
-            Remaining = new ReactiveProperty<float>(startActive ? _time : 0f);
+
+            Remaining = new ReactiveProperty<float>(_time);
             State = new ReactiveProperty<TimerState>(startActive ? TimerState.Running : TimerState.Ready);
 
             Duration.Skip(1).Subscribe(newValue =>
             {
                 _initialDuration = newValue;
-                if (State.Value != TimerState.Running) return;
-                _time = Mathf.Min(_time, newValue);
-                Remaining.Value = Mathf.Min(Remaining.Value, newValue);
-            });
+                if (State.Value == TimerState.Running)
+                {
+                    _time = Mathf.Min(_time, newValue);
+                    Remaining.Value = Mathf.Min(Remaining.Value, newValue);
+                }
+            }).AddTo(new CompositeDisposable()); // можно передать внешний disposable
         }
 
         public void Start(float? duration = null)
@@ -45,17 +43,8 @@ namespace Core
             State.Value = TimerState.Running;
         }
 
-        public void Pause()
-        {
-            if (State.Value == TimerState.Running)
-                State.Value = TimerState.Paused;
-        }
-
-        public void Resume()
-        {
-            if (State.Value == TimerState.Paused)
-                State.Value = TimerState.Running;
-        }
+        public void Pause() => State.Value = State.Value == TimerState.Running ? TimerState.Paused : State.Value;
+        public void Resume() => State.Value = State.Value == TimerState.Paused ? TimerState.Running : State.Value;
 
         public void Reset()
         {
@@ -63,8 +52,6 @@ namespace Core
             Remaining.Value = _time;
             State.Value = TimerState.Ready;
         }
-
-        public void Stop() => State.Value = TimerState.Ready;
 
         public void Tick(float deltaTime)
         {
@@ -88,7 +75,7 @@ namespace Core
         {
             return Observable.EveryUpdate()
                 .Subscribe(_ => Tick(Time.deltaTime))
-                .AddTo(component); // Использует встроенное расширение UniRx
+                .AddTo(component);
         }
     }
 }

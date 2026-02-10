@@ -5,15 +5,25 @@ ModelImporter:
   internalIDToNameTable: []
   externalObjects:
   - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Front
+    second: {fileID: 2100000, guid: d7f01dce00889b0f5b14d5d496a022d9, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Top
+    second: {fileID: 2100000, guid: b6ada086f1eb25e82be2bdd45a109ba9, type: 2}
+  - first:
       type: UnityEngine:Texture2D
       assembly: UnityEngine.CoreModule
       name: PancakeFrontTexture2
-    second: {fileID: 2800000, guid: 529e919a8b1071fea9117a42f53db58d, type: 3}
+    second: {fileID: 2800000, guid: a2ce8ad9724d8eb179bf0ed227f79572, type: 3}
   - first:
       type: UnityEngine:Texture2D
       assembly: UnityEngine.CoreModule
       name: PanckaeTopTexture2
-    second: {fileID: 2800000, guid: 0b95d6eb4059029ebb26715fda690d3f, type: 3}
+    second: {fileID: 2800000, guid: f0e0a4dfd64be50a2bbdc4a86e782066, type: 3}
   materials:
     materialImportMode: 2
     materialName: 0
